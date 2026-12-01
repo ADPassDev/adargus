@@ -7,9 +7,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "wrangler pages deploy dist --project-name=adargus",
+    "deploy": "npm run build && wrangler deploy",
     "update:cves": "node scripts/lib/cves.mjs",
-    "update:knowledge": "node scripts/update-knowledge.mjs"
+    "update:knowledge": "node scripts/update-knowledge.mjs",
+    "dev:worker": "npm run build && wrangler dev",
+    "check:worker": "tsc -p worker"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",
@@ -17,7 +19,9 @@
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.106.0",
+    "@cloudflare/workers-types": "^5.20261129.1",
     "rss-parser": "^3.13.0",
-    "wrangler": "^3.114.0"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.1"
   }
 }
