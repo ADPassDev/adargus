@@ -2,11 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import adpasssyncLogo from '../assets/adpasssync-logo.png';
+
+// AD Argus Assess downloads are served by the site Worker (worker/index.ts)
+// from R2. These URLs always redirect to the latest published release, so a
+// release needs no change here: scripts/publish-assess-release.ps1 updates the
+// manifest, and the script below shows its version, sizes and checksums.
+const assess = {
+  downloadX64: '/downloads/assess/latest/win-x64',
+  downloadArm64: '/downloads/assess/latest/win-arm64',
+  sums: '/downloads/assess/latest/SHA256SUMS',
+  manifest: '/api/assess/latest',
+};
 ---
 
 <BaseLayout
   title="Products — AD Argus"
-  description="AD Argus products, including ADPassSync for real-time Active Directory password synchronization."
+  description="AD Argus products: ADPassSync for real-time Active Directory password synchronization, and AD Argus Assess, an agentless, read-only Active Directory risk assessment with attack paths, non-human identity posture and safe remediation."
 >
   <section class="page-head">
     <div class="container">
@@ -58,6 +69,116 @@ import adpasssyncLogo from '../assets/adpasssync-logo.png';
           </div>
         </aside>
       </article>
+
+      <article class="product-card assess-card" id="assess">
+        <div class="product-main">
+          <span class="badge">New · Free beta</span>
+          <h2 class="product-title">AD Argus Assess</h2>
+          <p class="lead">
+            Find it, fix it, keep it fixed. Assess maps how an attacker could
+            reach your Tier&nbsp;0 accounts through Active Directory, then helps
+            you close those paths safely — and runs entirely inside your own
+            network.
+          </p>
+          <h3 class="unique-head">What makes it different</h3>
+          <ul class="feature-list">
+            <li>
+              <strong>Agentless and read-only.</strong> One signed executable,
+              nothing installed on your domain controllers, no writes to the
+              directory during an assessment.
+            </li>
+            <li>
+              <strong>Attack paths, not just a checklist.</strong> Over 150 checks
+              tied to a graph that shows which issues actually lead to Tier&nbsp;0
+              and which choke points to fix first.
+            </li>
+            <li>
+              <strong>Non-human identities are first-class.</strong> Service
+              accounts, gMSAs, machine, sync and AI-agent identities get their
+              own posture checks — the accounts most tools skip.
+            </li>
+            <li>
+              <strong>Password audit without exposing hashes.</strong> Finds
+              breached, shared and weak passwords; hashes never touch disk, logs
+              or reports.
+            </li>
+            <li>
+              <strong>Fixes that won't break production.</strong> Every change
+              shows what could break and how to undo it, is dry-run by default,
+              and needs your approval item by item.
+            </li>
+            <li>
+              <strong>Your data stays yours.</strong> No cloud, no telemetry, no
+              AI services. Self-contained reports with control coverage for
+              Five Eyes AD, ATT&amp;CK, CIS, NIST and ISO&nbsp;27001.
+            </li>
+          </ul>
+          <div class="product-actions">
+            <a href={assess.downloadX64} class="btn btn-primary">
+              Download for Windows x64<span class="dl-size" data-assess-size="win-x64"></span>
+            </a>
+            <a href={assess.downloadArm64} class="btn btn-ghost">
+              Windows ARM64<span class="dl-size" data-assess-size="win-arm64"></span>
+            </a>
+          </div>
+          <p class="download-meta" id="assess-meta" data-manifest={assess.manifest}>
+            <span data-assess-version>Latest beta</span> · Windows 10/11 or Server 2022+ ·
+            a zip holding one Authenticode-signed <code>adx.exe</code><br />
+            Free Community edition: the full assessment, attack paths, reports and
+            dry-run remediation plans. The password audit and applying fixes need a
+            Pro licence.<br />
+            Verify your download: <a href={assess.sums}>SHA-256 checksums</a><span
+              data-assess-sha
+            ></span><br />
+            Beta software: try it in a test forest first.
+            <a href="/contact">Questions or a licence?</a>
+          </p>
+        </div>
+        <aside class="product-aside" aria-hidden="true">
+          <div class="assess-visual">
+            <div class="av-row"><span>Attack paths to Tier 0</span><em>mapped</em></div>
+            <div class="av-line"></div>
+            <div class="av-row"><span>Non-human identities</span><em>assessed</em></div>
+            <div class="av-line"></div>
+            <div class="av-row"><span>Password hashes</span><em>never stored</em></div>
+            <div class="av-line"></div>
+            <div class="av-row"><span>Fixes</span><em>dry-run first</em></div>
+          </div>
+          <p class="aside-caption">Find it → fix it → keep it fixed.</p>
+        </aside>
+      </article>
+
+      <script>
+        // Fill in the release details from the manifest the Worker serves. The
+        // download links work without this; it only adds version, sizes and the
+        // x64 checksum. Values go in through textContent, never as HTML.
+        const meta = document.getElementById('assess-meta');
+        const url = meta?.dataset.manifest;
+        if (meta && url) {
+          fetch(url)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((m) => {
+              if (!m || typeof m.version !== 'string' || !m.files) return;
+              const v = meta.querySelector('[data-assess-version]');
+              if (v) v.textContent = `v${m.version}`;
+              for (const el of document.querySelectorAll<HTMLElement>('[data-assess-size]')) {
+                const f = m.files[el.dataset.assessSize ?? ''];
+                if (f && typeof f.size === 'number') {
+                  el.textContent = ` · ${Math.round(f.size / 1048576)} MB`;
+                }
+              }
+              const sha = meta.querySelector('[data-assess-sha]');
+              const x64 = m.files['win-x64'];
+              if (sha && x64 && typeof x64.sha256 === 'string') {
+                sha.textContent = ' · x64 zip: ';
+                const code = document.createElement('code');
+                code.textContent = x64.sha256;
+                sha.appendChild(code);
+              }
+            })
+            .catch(() => {});
+        }
+      </script>
 
       <div class="more-soon card">
         <h3>More on the way</h3>
@@ -146,6 +267,69 @@ import adpasssyncLogo from '../assets/adpasssync-logo.png';
     font-size: 0.8rem;
     color: var(--text-dim);
     margin-top: 1rem;
+  }
+  .assess-card {
+    margin-top: 1.5rem;
+    align-items: start;
+  }
+  .unique-head {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    color: var(--text);
+  }
+  .assess-card .feature-list strong {
+    color: var(--text);
+  }
+  .download-meta {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    /* Inherited, so it also reaches the checksum <code> the script adds, which
+       Astro's scoped styles don't match. */
+    overflow-wrap: anywhere;
+  }
+  .download-meta :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  .assess-card .product-actions .btn {
+    /* .btn is nowrap site-wide; these labels carry a size and must fit phones. */
+    white-space: normal;
+    text-align: center;
+  }
+  .dl-size {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  .assess-visual {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.7);
+  }
+  .av-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .av-row em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .av-line {
+    height: 1px;
+    background: var(--border);
+    margin-block: 0.8rem;
+  }
+  .assess-card .aside-caption {
+    text-align: center;
   }
   .more-soon {
     margin-top: 1.5rem;

@@ -1,0 +1,51 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "adargus-site",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-11-27",
+	// The Astro build (npm run build) is served as static assets. Only /api/*
+	// and /downloads/* run the Worker; everything else is a static file, and an
+	// unknown path gets dist/404.html with a 404 status.
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"run_worker_first": ["/api/*", "/downloads/*"],
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash"
+	},
+	// RELEASES — product downloads: assess/latest.json plus immutable
+	// assess/v<version>/ directories, written only by
+	// scripts/publish-assess-release.ps1. Create it once with:
+	//   npx wrangler r2 bucket create adargus-releases
+	"r2_buckets": [
+		{
+			"binding": "RELEASES",
+			"bucket_name": "adargus-releases"
+		}
+	],
+	// adargus.com and www are attached to the old Pages project ("adargus") until
+	// the cutover in docs/worker-cutover.md: remove them there first, or this
+	// deploy cannot claim them.
+	"routes": [
+		{ "pattern": "adargus.com", "custom_domain": true },
+		{ "pattern": "www.adargus.com", "custom_domain": true }
+	],
+	"workers_dev": true,
+	"observability": {
+		"enabled": true
+	},
+	// `npx wrangler deploy --env staging`: the same site and bucket on
+	// adargus-site-staging.<account>.workers.dev only, with no custom domains.
+	// For trying a change, or the cutover, without touching adargus.com.
+	"env": {
+		"staging": {
+			"routes": [],
+			"r2_buckets": [
+				{
+					"binding": "RELEASES",
+					"bucket_name": "adargus-releases"
+				}
+			]
+		}
+	}
+}
