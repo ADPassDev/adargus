@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-10T03:50:46.860Z",
+  "updated": "2026-12-11T06:18:20.507Z",
   "items": [
+    {
+      "id": "CVE-2026-147577",
+      "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "vendor": "Fortinet",
+      "severity": "EXPLOITED",
+      "score": null,
+      "kev": true,
+      "date": "2026-12-10",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+    },
     {
       "id": "CVE-2025-41450",
       "title": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
@@ -130,16 +140,6 @@
       "kev": true,
       "date": "2026-09-10",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-67277"
-    },
-    {
-      "id": "CVE-2026-19490",
-      "title": "Citrix NetScaler Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "vendor": "Citrix",
-      "severity": "EXPLOITED",
-      "score": null,
-      "kev": true,
-      "date": "2026-09-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490"
     }
   ]
 }
