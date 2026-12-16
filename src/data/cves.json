@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-16T06:14:16.500Z",
+  "updated": "2026-12-16T21:29:02.107Z",
   "items": [
+    {
+      "id": "CVE-2026-58073",
+      "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "Veeam",
+      "severity": "EXPLOITED",
+      "score": null,
+      "kev": true,
+      "date": "2026-12-16",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073"
+    },
+    {
+      "id": "CVE-2024-37152",
+      "title": "Argo Project Argo CD Improper Authentication Vulnerability",
+      "vendor": "Argo Project",
+      "severity": "EXPLOITED",
+      "score": null,
+      "kev": true,
+      "date": "2026-12-16",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152"
+    },
+    {
+      "id": "CVE-2022-0342",
+      "title": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "vendor": "Zyxel",
+      "severity": "EXPLOITED",
+      "score": null,
+      "kev": true,
+      "date": "2026-12-16",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342"
+    },
     {
       "id": "CVE-2026-123903",
       "title": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
@@ -110,36 +140,6 @@
       "kev": true,
       "date": "2026-10-16",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102764"
-    },
-    {
-      "id": "CVE-2026-105133",
-      "title": "Ahsay AhsayCBS Improper Authentication Vulnerability",
-      "vendor": "Ahsay",
-      "severity": "EXPLOITED",
-      "score": null,
-      "kev": true,
-      "date": "2026-10-14",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105133"
-    },
-    {
-      "id": "CVE-2026-104935",
-      "title": "Ivanti Connect Secure Authentication Bypass by Spoofing Vulnerability",
-      "vendor": "Ivanti",
-      "severity": "EXPLOITED",
-      "score": null,
-      "kev": true,
-      "date": "2026-10-13",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935"
-    },
-    {
-      "id": "CVE-2026-42018",
-      "title": "JFrog Artifactory Improper Authentication Vulnerability",
-      "vendor": "JFrog",
-      "severity": "EXPLOITED",
-      "score": null,
-      "kev": true,
-      "date": "2026-09-11",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42018"
     }
   ]
 }
