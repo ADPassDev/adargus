@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-27T18:18:37.172Z",
+  "updated": "2026-12-28T23:08:12.640Z",
   "items": [
+    {
+      "id": "CVE-2026-152654",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "SonicWall",
+      "severity": "EXPLOITED",
+      "score": null,
+      "kev": true,
+      "date": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+    },
+    {
+      "id": "CVE-2026-155261",
+      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "vendor": "Rocket Software",
+      "severity": "EXPLOITED",
+      "score": null,
+      "kev": true,
+      "date": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+    },
     {
       "id": "CVE-2026-156441",
       "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
@@ -120,26 +140,6 @@
       "kev": true,
       "date": "2026-11-06",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868"
-    },
-    {
-      "id": "CVE-2024-27834",
-      "title": "Apple Multiple Products Improper Authentication Vulnerability",
-      "vendor": "Apple",
-      "severity": "EXPLOITED",
-      "score": null,
-      "kev": true,
-      "date": "2026-11-04",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-27834"
-    },
-    {
-      "id": "CVE-2026-111357",
-      "title": "Ivanti Connect Secure Missing Authentication for Critical Function Vulnerability",
-      "vendor": "Ivanti",
-      "severity": "EXPLOITED",
-      "score": null,
-      "kev": true,
-      "date": "2026-10-30",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111357"
     }
   ]
 }
